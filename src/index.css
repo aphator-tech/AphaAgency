@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    @apply antialiased;
+  }
+}
+
+@keyframes pulse-subtle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.markdown-body h1 { @apply text-3xl md:text-5xl font-bold mb-8 mt-16 tracking-tighter leading-tight; }
+.markdown-body h2 { @apply text-xl md:text-3xl font-bold mb-6 mt-12 tracking-tight leading-tight; }
+.markdown-body h3 { @apply text-lg md:text-xl font-bold mb-4 mt-8 tracking-tight; }
+.markdown-body p { @apply text-base md:text-lg leading-relaxed mb-8 font-light text-zinc-950 dark:text-zinc-300; }
+.markdown-body ul { @apply list-disc pl-8 mb-8 space-y-3 text-zinc-950 dark:text-zinc-300; }
+.markdown-body ol { @apply list-decimal pl-8 mb-8 space-y-3 text-zinc-950 dark:text-zinc-300; }
+.markdown-body li { @apply text-base md:text-lg leading-relaxed font-light text-zinc-950 dark:text-zinc-300; }
+.markdown-body code { @apply bg-zinc-100 dark:bg-zinc-800 px-2 py-1 rounded font-mono text-sm text-emerald-600 dark:text-emerald-400; }
+.markdown-body pre { @apply bg-zinc-900 text-zinc-100 p-6 md:p-8 rounded-3xl overflow-x-auto mb-10 font-mono text-xs md:text-sm border border-zinc-800 shadow-2xl; }
+.markdown-body blockquote { @apply border-l-2 border-emerald-500 pl-8 italic text-zinc-700 dark:text-zinc-500 mb-10 text-lg md:text-xl font-light; }
+.markdown-body img { @apply rounded-3xl mb-10 border border-zinc-200 dark:border-zinc-800 shadow-lg; }
+.markdown-body hr { @apply border-zinc-200 dark:border-zinc-800 my-16; }
+
+/* Table Styles */
+.markdown-body table { @apply w-full mb-10 border-collapse text-sm md:text-base; }
+.markdown-body th { @apply text-left p-4 border-b-2 border-zinc-200 dark:border-zinc-800 font-bold uppercase tracking-widest text-[10px] text-zinc-500; }
+.markdown-body td { @apply p-4 border-b border-zinc-100 dark:border-zinc-900 font-light; }
+.markdown-body tr:last-child td { @apply border-b-0; }
+.markdown-body tr:hover td { @apply bg-zinc-50/50 dark:bg-zinc-900/50 transition-colors; }
+
+/* Minimal Modern Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272a; /* zinc-800 */
+  border-radius: 10px;
+  transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f46; /* zinc-700 */
+}
+
+/* For Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #27272a transparent;
+}
